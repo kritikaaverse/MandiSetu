@@ -74,9 +74,14 @@ src/
 npm install
 ```
 
-### 2. Start Development Server
+### 2. Start Development Server (Frontend + Backend API)
 ```bash
-npm run dev
+# Run frontend + Express API together (Vite on :5173, API on :4000)
+npm run dev:all
+
+# Or run separately:
+npm run dev:api   # Express REST API on http://localhost:4000
+npm run dev       # Vite frontend on http://localhost:5173 (proxies /api -> :4000)
 ```
 
 ### 3. Run Automated Tests (Vitest + RTL + axe-core)
@@ -104,14 +109,17 @@ npm run preview
 
 ---
 
-## Deploying to Vercel
+## Deploying to Vercel (Frontend + Serverless API)
 
-MandiSetu is a client-side Vite + React SPA and requires **no mandatory environment variables** to deploy on Vercel (it defaults `VITE_DATA_MODE` to `sample`).
+MandiSetu includes a Vercel Serverless Function entrypoint at `api/index.ts` alongside the Vite SPA (`dist/`).
 
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Optional Environment Variable:** `VITE_DATA_MODE=sample`
-- **SPA Routing & Headers:** Configured in `vercel.json` so direct refreshes on sub-routes (such as `/dashboard` or `/testing-lab`) rewrite cleanly to `/index.html`.
+- **Required Environment Variables:** **None** (runs immediately with structured sample data and local/server validation).
+- **Optional Environment Variables (Vercel → Settings → Environment Variables):**
+  - `VITE_DATA_MODE=sample` (public UI mode indicator; defaults to `sample`)
+  - `DATA_MODE=auto` (server mode: uses live AGMARKNET when `DATA_GOV_API_KEY` is set, otherwise sample dataset)
+  - `DATA_GOV_API_KEY=<your-data-gov-in-key>` *(server-only secret, never prefix with `VITE_`)* — enables live Maharashtra AGMARKNET mandi price fetching with 5-minute caching and automatic fallback
+  - `ALLOWED_ORIGINS=https://your-domain.vercel.app` (custom domain CORS allowlist; `*.vercel.app` previews are already allowed)
+- **Routing & Security Headers:** Configured in `vercel.json` (`/api/*` routes to `/api/index`; SPA routes rewrite to `/index.html`).
 
 ---
 

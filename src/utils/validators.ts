@@ -1,4 +1,4 @@
-import { APP_CONFIG } from '../config/appConfig';
+import { MAX_SAFE_INPUT_VALUE } from '../config/defaults';
 import type { ProfitCalculationInput, ValidationIssue } from '../types';
 
 export function parseSafeNonNegativeNumber(raw: string): number {
@@ -11,7 +11,7 @@ export function parseSafeNonNegativeNumber(raw: string): number {
 
 export function validateProfitInput(input: ProfitCalculationInput): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  const maxVal = APP_CONFIG.maxSafeInputValue;
+  const maxVal = MAX_SAFE_INPUT_VALUE;
 
   if (!input.cropId.trim()) {
     issues.push({ field: 'cropId', messageKey: 'validation.cropRequired' });

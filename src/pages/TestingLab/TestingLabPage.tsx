@@ -5,12 +5,14 @@ import {
   CheckCircle2,
   FlaskConical,
   Play,
+  Server,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import { Card } from '../../components/common/Card';
 import auditSnapshotRaw from '../../data/generated/audit-report.json';
 import { useTranslation } from '../../hooks/useTranslation';
+import { fetchApiHealth, type ApiHealthStatus } from '../../services/api/apiClient';
 import { runLiveBrowserTests } from '../../services/testing/browserTestRunner';
 import type { AuditCheckStatus, BrowserTestSuiteRun, CliAuditSnapshot } from '../../types';
 
@@ -37,13 +39,15 @@ function StatusBadge({ status }: { status: AuditCheckStatus }) {
 export function TestingLabPage() {
   const { t } = useTranslation();
   const [liveRun, setLiveRun] = useState<BrowserTestSuiteRun | null>(null);
+  const [apiHealth, setApiHealth] = useState<ApiHealthStatus | null>(null);
   const [isRunning, setIsRunning] = useState(false);
 
   const handleRunLiveTests = async () => {
     setIsRunning(true);
     try {
-      const outcome = await runLiveBrowserTests();
+      const [outcome, health] = await Promise.all([runLiveBrowserTests(), fetchApiHealth()]);
       setLiveRun(outcome);
+      setApiHealth(health);
     } finally {
       setIsRunning(false);
     }
@@ -147,9 +151,27 @@ export function TestingLabPage() {
             {t('testingLab.liveTestsTitle')}
           </h2>
           {liveRun && (
-            <span className="font-mono-num text-xs font-semibold text-[#4B5563]">
-              {t('testingLab.duration')}: {liveRun.durationMs} ms
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              {apiHealth && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    apiHealth.reachable
+                      ? 'bg-[#DCFCE7] text-[#14532D]'
+                      : 'bg-stone-100 text-stone-700'
+                  }`}
+                >
+                  <Server className="h-3.5 w-3.5" aria-hidden="true" />
+                  {apiHealth.reachable
+                    ? apiHealth.liveFeedConfigured
+                      ? t('common.liveApiBadge')
+                      : t('common.apiConnected')
+                    : t('common.apiOfflineFallback')}
+                </span>
+              )}
+              <span className="font-mono-num text-xs font-semibold text-[#4B5563]">
+                {t('testingLab.duration')}: {liveRun.durationMs} ms
+              </span>
+            </div>
           )}
         </div>
 

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-09T09:01:13.964Z",
+  "generatedAt": "2026-12-09T09:42:36.572Z",
   "commitStage": "final",
   "vitest": {
     "executed": true,
-    "total": 14,
-    "passed": 14,
+    "total": 21,
+    "passed": 21,
     "failed": 0,
     "skipped": 0,
-    "durationMs": 24841,
-    "testFiles": 8
+    "durationMs": 25219,
+    "testFiles": 10
   },
   "typecheck": {
     "executed": true,
@@ -30,7 +30,7 @@
   "build": {
     "executed": true,
     "passed": true,
-    "totalDistKb": 999,
+    "totalDistKb": 1002.8,
     "largestChunkKb": 399.7,
     "chunks": [
       {
@@ -42,8 +42,8 @@
         "sizeKb": 255.3
       },
       {
-        "name": "index-NTGjweaU.js",
-        "sizeKb": 101.7
+        "name": "index-Bhppnqgi.js",
+        "sizeKb": 104
       },
       {
         "name": "charts-d3-AtTlLp9G.js",
@@ -54,63 +54,63 @@
         "sizeKb": 35.6
       },
       {
-        "name": "TestingLabPage-CY4c9CNw.js",
-        "sizeKb": 23.3
+        "name": "TestingLabPage-viJVgdxn.js",
+        "sizeKb": 23.9
       },
       {
-        "name": "mandiService-D3l7Invh.js",
+        "name": "mandiService-CuzHIh62.js",
         "sizeKb": 22.7
       },
       {
-        "name": "icons-vendor-ByAaaUQT.js",
-        "sizeKb": 13.1
+        "name": "icons-vendor-BcvU-ZNK.js",
+        "sizeKb": 13.4
       },
       {
-        "name": "ProfitCalculatorPage-S485zw14.js",
-        "sizeKb": 12.3
+        "name": "ProfitCalculatorPage-DNawTSpZ.js",
+        "sizeKb": 12.9
       },
       {
-        "name": "PriceExplorerPage-BuOZV8Jq.js",
+        "name": "PriceExplorerPage-DaB-ALLJ.js",
         "sizeKb": 12.1
       },
       {
-        "name": "DashboardPage-DXddOcRa.js",
+        "name": "DashboardPage-EW4OKa5j.js",
         "sizeKb": 9.5
       },
       {
-        "name": "MandiComparisonPage-Cmblap9N.js",
+        "name": "MandiComparisonPage-ArvIE2jw.js",
         "sizeKb": 8.4
       },
       {
-        "name": "NearbyMandisPage-eHxYDmfA.js",
+        "name": "NearbyMandisPage-OPVjaGAh.js",
         "sizeKb": 7.3
       },
       {
-        "name": "MarketInsightsPage-BJo3q8PG.js",
+        "name": "MarketInsightsPage-DnQT5RO5.js",
         "sizeKb": 5.3
       },
       {
-        "name": "WatchlistPage-KKT9ZELW.js",
+        "name": "WatchlistPage-BKt6Ascb.js",
         "sizeKb": 5
       },
       {
-        "name": "SettingsPage-Ca3QZ7ks.js",
+        "name": "SettingsPage-BLGWarVq.js",
         "sizeKb": 4.6
       },
       {
-        "name": "StatCard-oxDWGHRA.js",
+        "name": "StatCard-wmMogaj4.js",
         "sizeKb": 4.1
       },
       {
-        "name": "profitCalculatorService-DHwm5stS.js",
+        "name": "profitCalculatorService-DZmJYGO9.js",
         "sizeKb": 2.1
       },
       {
-        "name": "HelpPage-CdBPVwjL.js",
+        "name": "HelpPage-BQKbv5Sv.js",
         "sizeKb": 1.9
       },
       {
-        "name": "PriceChangePill-9NAjtsa_.js",
+        "name": "PriceChangePill-D-TJXXkJ.js",
         "sizeKb": 0.7
       },
       {
@@ -118,7 +118,7 @@
         "sizeKb": 0.6
       },
       {
-        "name": "usePreferences-urYj-utB.js",
+        "name": "usePreferences-B7r9GlBz.js",
         "sizeKb": 0.2
       }
     ]
@@ -266,7 +266,7 @@
           "status": "pass",
           "pointsAwarded": 4,
           "maxPoints": 4,
-          "evidence": "vite build completed in 26546 ms; total assets 999 KB.",
+          "evidence": "vite build completed in 31772 ms; total assets 1002.8 KB.",
           "source": "cli_tool"
         },
         {
@@ -282,11 +282,11 @@
         {
           "id": "eff-deps",
           "category": "efficiency",
-          "title": "Lean Runtime Dependency Footprint",
+          "title": "Lean Full-Stack Runtime Dependency Footprint",
           "status": "pass",
           "pointsAwarded": 3,
           "maxPoints": 3,
-          "evidence": "6 runtime dependencies in package.json.",
+          "evidence": "9 runtime dependencies in package.json (frontend + Express API).",
           "source": "static_scan"
         },
         {
@@ -314,7 +314,7 @@
           "status": "pass",
           "pointsAwarded": 10,
           "maxPoints": 10,
-          "evidence": "Vitest: 14/14 passed, 0 failed across 8 test files.",
+          "evidence": "Vitest: 21/21 passed, 0 failed across 10 test files.",
           "source": "cli_tool"
         },
         {
@@ -390,7 +390,7 @@
           "status": "pass",
           "pointsAwarded": 4,
           "maxPoints": 4,
-          "evidence": "Translation leaf keys: EN=287, HI=287, MR=287.",
+          "evidence": "Translation leaf keys: EN=291, HI=291, MR=291.",
           "source": "cli_tool"
         },
         {
@@ -419,8 +419,8 @@
   "totalScore": 100,
   "maxScore": 100,
   "limitations": [
-    "Frontend-only architecture: client-side input validation improves UX and safety, not a substitute for server-side validation once a backend API is added.",
-    "Market prices, arrivals, and APMC fee defaults are illustrative sample data, not live government or AGMARKNET feeds.",
+    "Local/ephemeral preference storage: without an external managed database (e.g., PostgreSQL), server-side preference storage on serverless hosts is ephemeral per instance.",
+    "Market prices, arrivals, and APMC fee defaults use the structured sample dataset unless a live DATA_GOV_API_KEY (AGMARKNET) is configured on the server.",
     "Nearby Mandis distance calculation uses straight-line Haversine approximation when browser geolocation is permitted, not live road routing.",
     "Automated axe-core checks run in jsdom (structural/ARIA/label rules); full visual contrast and real-browser layout were inspected separately."
   ]

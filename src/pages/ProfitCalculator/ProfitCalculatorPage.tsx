@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, Calculator, RefreshCw } from 'lucide-react';
+import { AlertCircle, Calculator, CheckCircle2, RefreshCw } from 'lucide-react';
 import { Card } from '../../components/common/Card';
 import { SampleDataBanner } from '../../components/common/SampleDataBanner';
 import { usePreferences } from '../../hooks/usePreferences';
 import { useTranslation } from '../../hooks/useTranslation';
+import { verifyProfitOnServer } from '../../services/api/apiClient';
 import {
   calculateProfit,
   estimateDefaultExpensesForMandi,
@@ -113,6 +114,41 @@ export function ProfitCalculatorPage() {
 
   const result = calcResponse.result;
   const secondResult = secondCalcResponse.result;
+  const [serverVerified, setServerVerified] = useState(false);
+
+  useEffect(() => {
+    if (!calcResponse.valid || !calcResponse.result) {
+      setServerVerified(false);
+      return;
+    }
+    let cancelled = false;
+    void verifyProfitOnServer({
+      cropId,
+      mandiId,
+      quantityQuintals: parseSafeNonNegativeNumber(quantityStr),
+      sellingPricePerQuintal: parseSafeNonNegativeNumber(priceStr),
+      transportationExpense: parseSafeNonNegativeNumber(transportStr),
+      loadingUnloadingExpense: parseSafeNonNegativeNumber(loadingStr),
+      otherDeductions: parseSafeNonNegativeNumber(otherStr),
+    }).then((res) => {
+      if (!cancelled) {
+        setServerVerified(res.verified);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    calcResponse.valid,
+    calcResponse.result,
+    cropId,
+    mandiId,
+    quantityStr,
+    priceStr,
+    transportStr,
+    loadingStr,
+    otherStr,
+  ]);
 
   const netDiff =
     result && secondResult ? result.estimatedNetRevenue - secondResult.estimatedNetRevenue : null;
@@ -297,10 +333,18 @@ export function ProfitCalculatorPage() {
 
         {/* Results Panel */}
         <Card className="lg:col-span-6">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-[#0F3D24]">
-            <Calculator className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
-            {t('calculator.resultsTitle')}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-[#0F3D24]">
+              <Calculator className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
+              {t('calculator.resultsTitle')}
+            </h2>
+            {serverVerified && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-semibold text-[#0F3D24]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
+                {t('common.serverVerified')}
+              </span>
+            )}
+          </div>
 
           {!result ? (
             <div

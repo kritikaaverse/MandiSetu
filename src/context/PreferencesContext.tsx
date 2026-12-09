@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { APP_CONFIG } from '../config/appConfig';
+import { deletePreferencesOnServer, syncPreferencesToServer } from '../services/api/apiClient';
 import {
   clearAllLocalPreferences,
   loadPreferences,
@@ -15,6 +16,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setPreferences((prev) => {
       const next = { ...prev, ...patch };
       savePreferences(next);
+      void syncPreferencesToServer(next);
       return next;
     });
   }, []);
@@ -27,6 +29,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         : [...prev.savedMandiIds, mandiId];
       const next = { ...prev, savedMandiIds };
       savePreferences(next);
+      void syncPreferencesToServer(next);
       return next;
     });
   }, []);
@@ -39,12 +42,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         : [...prev.savedCropIds, cropId];
       const next = { ...prev, savedCropIds };
       savePreferences(next);
+      void syncPreferencesToServer(next);
       return next;
     });
   }, []);
 
   const resetPreferences = useCallback(() => {
     clearAllLocalPreferences();
+    void deletePreferencesOnServer();
     setPreferences({ ...APP_CONFIG.defaultPreferences });
   }, []);
 
