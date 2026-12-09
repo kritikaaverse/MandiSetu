@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-12-09T09:01:13.964Z",
+  "commitStage": "final",
+  "vitest": {
+    "executed": true,
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 24841,
+    "testFiles": 8
+  },
+  "typecheck": {
+    "executed": true,
+    "passed": true,
+    "errorCount": 0
+  },
+  "eslint": {
+    "executed": true,
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "npmAudit": {
+    "executed": true,
+    "critical": 0,
+    "high": 0,
+    "moderate": 0,
+    "low": 0
+  },
+  "build": {
+    "executed": true,
+    "passed": true,
+    "totalDistKb": 999,
+    "largestChunkKb": 399.7,
+    "chunks": [
+      {
+        "name": "recharts-core-Duess_oc.js",
+        "sizeKb": 399.7
+      },
+      {
+        "name": "react-vendor-CjnEstDJ.js",
+        "sizeKb": 255.3
+      },
+      {
+        "name": "index-NTGjweaU.js",
+        "sizeKb": 101.7
+      },
+      {
+        "name": "charts-d3-AtTlLp9G.js",
+        "sizeKb": 73.5
+      },
+      {
+        "name": "index-DenwmstR.css",
+        "sizeKb": 35.6
+      },
+      {
+        "name": "TestingLabPage-CY4c9CNw.js",
+        "sizeKb": 23.3
+      },
+      {
+        "name": "mandiService-D3l7Invh.js",
+        "sizeKb": 22.7
+      },
+      {
+        "name": "icons-vendor-ByAaaUQT.js",
+        "sizeKb": 13.1
+      },
+      {
+        "name": "ProfitCalculatorPage-S485zw14.js",
+        "sizeKb": 12.3
+      },
+      {
+        "name": "PriceExplorerPage-BuOZV8Jq.js",
+        "sizeKb": 12.1
+      },
+      {
+        "name": "DashboardPage-DXddOcRa.js",
+        "sizeKb": 9.5
+      },
+      {
+        "name": "MandiComparisonPage-Cmblap9N.js",
+        "sizeKb": 8.4
+      },
+      {
+        "name": "NearbyMandisPage-eHxYDmfA.js",
+        "sizeKb": 7.3
+      },
+      {
+        "name": "MarketInsightsPage-BJo3q8PG.js",
+        "sizeKb": 5.3
+      },
+      {
+        "name": "WatchlistPage-KKT9ZELW.js",
+        "sizeKb": 5
+      },
+      {
+        "name": "SettingsPage-Ca3QZ7ks.js",
+        "sizeKb": 4.6
+      },
+      {
+        "name": "StatCard-oxDWGHRA.js",
+        "sizeKb": 4.1
+      },
+      {
+        "name": "profitCalculatorService-DHwm5stS.js",
+        "sizeKb": 2.1
+      },
+      {
+        "name": "HelpPage-CdBPVwjL.js",
+        "sizeKb": 1.9
+      },
+      {
+        "name": "PriceChangePill-9NAjtsa_.js",
+        "sizeKb": 0.7
+      },
+      {
+        "name": "EmptyState-Dq2dNoE0.js",
+        "sizeKb": 0.6
+      },
+      {
+        "name": "usePreferences-urYj-utB.js",
+        "sizeKb": 0.2
+      }
+    ]
+  },
+  "securityScan": {
+    "dangerouslySetInnerHtmlCount": 0,
+    "evalUsageCount": 0,
+    "hardcodedSecretMatches": 0,
+    "externalBlankLinksWithoutRelCount": 0
+  },
+  "accessibilityCheck": {
+    "axeTestedRoutes": 11,
+    "axeViolations": 0
+  },
+  "initialBaseline": {
+    "recordedAt": "2026-12-09T08:06:16.687Z",
+    "totalScore": 64,
+    "categoryScores": {
+      "codeQuality": 12,
+      "security": 15,
+      "efficiency": 9,
+      "testing": 8,
+      "accessibility": 5,
+      "problemAlignment": 15
+    },
+    "findings": [
+      "[Code Quality] ESLint Cleanliness (Errors & Warnings): ESLint reported 1 errors and 2 warnings.",
+      "[Code Quality] Consistent Code Formatting (Prettier): Some files are not formatted per Prettier rules.",
+      "[Security] Input Validation & Search Sanitization: Calculator validation and query sanitization verified via unit tests.",
+      "[Security] Dependency Vulnerability Audit (npm audit): Prod vulnerabilities: 0 critical, 0 high. Total (incl. dev): 2 critical, 0 high, 1 moderate.",
+      "[Efficiency] Production Build Succeeds: vite build completed in 11988 ms; total assets 0 KB.",
+      "[Efficiency] Route Code-Splitting & Chunk Size Control: Largest JS/CSS chunk: 0 KB (none).",
+      "[Testing] Automated Vitest & RTL Suite Passes: Vitest: 0/14 passed, 14 failed across 8 test files.",
+      "[Testing] Workflow, Calculation, Persistence & i18n Coverage: Covers services, i18n key parity, UI workflows, and axe-core checks.",
+      "[Accessibility] Zero axe-core Violations on Audited Routes: axe-core suite did not pass."
+    ]
+  },
+  "categories": [
+    {
+      "id": "codeQuality",
+      "label": "Code Quality",
+      "score": 20,
+      "maxScore": 20,
+      "checks": [
+        {
+          "id": "cq-ts",
+          "category": "codeQuality",
+          "title": "TypeScript Strict Mode Zero Errors",
+          "status": "pass",
+          "pointsAwarded": 6,
+          "maxPoints": 6,
+          "evidence": "tsc --noEmit reported 0 errors.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "cq-eslint",
+          "category": "codeQuality",
+          "title": "ESLint Cleanliness (Errors & Warnings)",
+          "status": "pass",
+          "pointsAwarded": 6,
+          "maxPoints": 6,
+          "evidence": "ESLint reported 0 errors and 0 warnings.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "cq-prettier",
+          "category": "codeQuality",
+          "title": "Consistent Code Formatting (Prettier)",
+          "status": "pass",
+          "pointsAwarded": 4,
+          "maxPoints": 4,
+          "evidence": "All src files conform to .prettierrc.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "cq-arch",
+          "category": "codeQuality",
+          "title": "Modular Architecture & Error Boundary",
+          "status": "pass",
+          "pointsAwarded": 4,
+          "maxPoints": 4,
+          "evidence": "Service provider abstraction, typed domain models, and ErrorBoundary verified.",
+          "source": "static_scan"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "score": 20,
+      "maxScore": 20,
+      "checks": [
+        {
+          "id": "sec-xss",
+          "category": "security",
+          "title": "No Unsafe HTML / Eval Sinks",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "dangerouslySetInnerHTML=0, eval=0, unsafeBlankLinks=0.",
+          "source": "static_scan"
+        },
+        {
+          "id": "sec-secrets",
+          "label": "No Hardcoded Secrets & .gitignore Protection",
+          "title": "No Hardcoded Secrets & .gitignore Protection",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Hardcoded secret matches=0; .env ignored in .gitignore.",
+          "source": "static_scan"
+        },
+        {
+          "id": "sec-validation",
+          "category": "security",
+          "title": "Input Validation & Search Sanitization",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Calculator validation and query sanitization verified via unit tests.",
+          "source": "runtime_test"
+        },
+        {
+          "id": "sec-deps",
+          "category": "security",
+          "title": "Dependency Vulnerability Audit (npm audit)",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Prod vulnerabilities: 0 critical, 0 high. Total (incl. dev): 0 critical, 0 high, 0 moderate.",
+          "source": "cli_tool"
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "label": "Efficiency",
+      "score": 15,
+      "maxScore": 15,
+      "checks": [
+        {
+          "id": "eff-build",
+          "category": "efficiency",
+          "title": "Production Build Succeeds",
+          "status": "pass",
+          "pointsAwarded": 4,
+          "maxPoints": 4,
+          "evidence": "vite build completed in 26546 ms; total assets 999 KB.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "eff-chunks",
+          "category": "efficiency",
+          "title": "Route Code-Splitting & Chunk Size Control",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Largest JS/CSS chunk: 399.7 KB (recharts-core-Duess_oc.js).",
+          "source": "cli_tool"
+        },
+        {
+          "id": "eff-deps",
+          "category": "efficiency",
+          "title": "Lean Runtime Dependency Footprint",
+          "status": "pass",
+          "pointsAwarded": 3,
+          "maxPoints": 3,
+          "evidence": "6 runtime dependencies in package.json.",
+          "source": "static_scan"
+        },
+        {
+          "id": "eff-motion",
+          "category": "efficiency",
+          "title": "Lightweight Assets & Reduced Motion Support",
+          "status": "pass",
+          "pointsAwarded": 3,
+          "maxPoints": 3,
+          "evidence": "SVG icons/favicon only, lazy route splitting, and prefers-reduced-motion CSS.",
+          "source": "static_scan"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "score": 20,
+      "maxScore": 20,
+      "checks": [
+        {
+          "id": "test-vitest",
+          "category": "testing",
+          "title": "Automated Vitest & RTL Suite Passes",
+          "status": "pass",
+          "pointsAwarded": 10,
+          "maxPoints": 10,
+          "evidence": "Vitest: 14/14 passed, 0 failed across 8 test files.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "test-coverage-breadth",
+          "category": "testing",
+          "title": "Workflow, Calculation, Persistence & i18n Coverage",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Covers services, i18n key parity, UI workflows, and axe-core checks.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "test-lab",
+          "category": "testing",
+          "title": "Executable In-Browser Test Runner in /testing-lab",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Live browser test runner executes 9 runtime & DOM checks on demand.",
+          "source": "verification"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "score": 10,
+      "maxScore": 10,
+      "checks": [
+        {
+          "id": "a11y-axe",
+          "category": "accessibility",
+          "title": "Zero axe-core Violations on Audited Routes",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "axe-core reported 0 violations across all 11 tested routes.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "a11y-landmarks",
+          "category": "accessibility",
+          "title": "Skip Link, Landmarks, Keyboard Nav & html[lang]",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Skip-to-content link, <header>/<nav>/<main>/<footer>, Escape drawer close, and dynamic html[lang] verified.",
+          "source": "verification"
+        }
+      ]
+    },
+    {
+      "id": "problemAlignment",
+      "label": "Problem Statement Alignment",
+      "score": 15,
+      "maxScore": 15,
+      "checks": [
+        {
+          "id": "pa-modules",
+          "category": "problemAlignment",
+          "title": "All 10 Farmer Modules Implemented",
+          "status": "pass",
+          "pointsAwarded": 5,
+          "maxPoints": 5,
+          "evidence": "Landing, Dashboard, Explorer, Comparison, Calculator, Insights, Nearby, Watchlist, Help, Settings + Testing Lab implemented.",
+          "source": "verification"
+        },
+        {
+          "id": "pa-i18n",
+          "category": "problemAlignment",
+          "title": "Complete English, Hindi & Marathi Support",
+          "status": "pass",
+          "pointsAwarded": 4,
+          "maxPoints": 4,
+          "evidence": "Translation leaf keys: EN=287, HI=287, MR=287.",
+          "source": "cli_tool"
+        },
+        {
+          "id": "pa-net-insight",
+          "category": "problemAlignment",
+          "title": "Net Earnings vs Modal Price Transparency",
+          "status": "pass",
+          "pointsAwarded": 4,
+          "maxPoints": 4,
+          "evidence": "Comparison and Calculator explicitly separate transport/deductions from headline modal price.",
+          "source": "verification"
+        },
+        {
+          "id": "pa-honesty",
+          "category": "problemAlignment",
+          "title": "Honest Sample Data Labeling & Geolocation Fallback",
+          "status": "pass",
+          "pointsAwarded": 2,
+          "maxPoints": 2,
+          "evidence": "SampleDataBanner displayed across data views; manual district/state fallback works without GPS.",
+          "source": "verification"
+        }
+      ]
+    }
+  ],
+  "totalScore": 100,
+  "maxScore": 100,
+  "limitations": [
+    "Frontend-only architecture: client-side input validation improves UX and safety, not a substitute for server-side validation once a backend API is added.",
+    "Market prices, arrivals, and APMC fee defaults are illustrative sample data, not live government or AGMARKNET feeds.",
+    "Nearby Mandis distance calculation uses straight-line Haversine approximation when browser geolocation is permitted, not live road routing.",
+    "Automated axe-core checks run in jsdom (structural/ARIA/label rules); full visual contrast and real-browser layout were inspected separately."
+  ]
+}
