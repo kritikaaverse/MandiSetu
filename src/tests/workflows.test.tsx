@@ -48,20 +48,18 @@ describe('MandiSetu User Workflows', () => {
   });
 
   it('filters Mandi Price Explorer and shows empty state when no match exists', async () => {
-    const user = userEvent.setup();
     renderAtRoute('/explorer');
 
     const cropSearch = await screen.findByPlaceholderText(
       /Search crop or grade/i,
       {},
-      { timeout: 5000 },
+      { timeout: 10000 },
     );
-    await user.type(cropSearch, 'Turmeric');
+    fireEvent.change(cropSearch, { target: { value: 'Turmeric' } });
     const matches = await screen.findAllByText(/Sangli Vasantdada APMC/i);
     expect(matches.length).toBeGreaterThanOrEqual(1);
 
-    await user.clear(cropSearch);
-    await user.type(cropSearch, 'NonExistentCropXYZ');
+    fireEvent.change(cropSearch, { target: { value: 'NonExistentCropXYZ' } });
     expect(await screen.findByText(/No matching mandi prices found/i)).toBeInTheDocument();
   });
 

@@ -1,0 +1,44 @@
+name: MandiSetu CI — Codebase Testing & Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-audit:
+    name: Typecheck, Lint, Test, Security Audit & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Vitest unit, workflow, i18n, and axe-core tests
+        run: npm test
+
+      - name: Run npm dependency security audit
+        run: npm audit --audit-level=high
+
+      - name: Run production build
+        run: npm run build

@@ -104,6 +104,30 @@ npm run preview
 
 ---
 
+## Deploying to Vercel
+
+MandiSetu is a client-side Vite + React SPA and requires **no mandatory environment variables** to deploy on Vercel (it defaults `VITE_DATA_MODE` to `sample`).
+
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Optional Environment Variable:** `VITE_DATA_MODE=sample`
+- **SPA Routing & Headers:** Configured in `vercel.json` so direct refreshes on sub-routes (such as `/dashboard` or `/testing-lab`) rewrite cleanly to `/index.html`.
+
+---
+
+## GitHub Actions CI Testing Environment
+
+Every push and pull request targeting `main` automatically runs `.github/workflows/ci.yml`:
+1. `npm ci`
+2. `npm run format:check` (Prettier)
+3. `npm run typecheck` (TypeScript strict)
+4. `npm run lint` (ESLint)
+5. `npm test` (Vitest + React Testing Library + `axe-core`)
+6. `npm audit --audit-level=high`
+7. `npm run build`
+
+---
+
 ## Testing & Quality Lab (`/testing-lab`)
 
 Open `/testing-lab` in the running application to:

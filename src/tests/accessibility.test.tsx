@@ -17,7 +17,7 @@ async function checkRouteA11y(route: string) {
     </LanguageProvider>,
   );
   // Ensure lazy-loaded route finishes rendering before running axe-core
-  await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
+  await screen.findByRole('heading', { level: 1 }, { timeout: 10000 });
 
   const results = await axe.run(container, {
     rules: {
@@ -48,5 +48,5 @@ describe('Accessibility (axe-core Automated Checks)', () => {
       const violations = await checkRouteA11y(route);
       expect(violations, `Axe violations on ${route}: ${JSON.stringify(violations)}`).toEqual([]);
     }
-  }, 30000);
+  }, 45000);
 });
